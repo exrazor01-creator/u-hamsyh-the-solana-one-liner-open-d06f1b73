@@ -15,6 +15,8 @@ def main() -> None:
     assert 1 <= len(ENTRY) <= 200, f"entry is {len(ENTRY)} chars, must be 1-200"
     assert ENTRY.strip(), "entry must not be only white space"
     assert "\n" not in ENTRY, "entry must be a single line"
+    assert ENTRY == ENTRY.strip(), "entry must not start or end with whitespace"
+    assert not any(ord(c) < 0x20 for c in ENTRY), "entry must not contain control characters"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
